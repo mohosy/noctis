@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Noctis</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <p class="eyebrow">Cyber Threat Lab</p>
+        <h1>Noctis</h1>
+        <p class="desc">Train and benchmark anomaly scoring rules over synthetic network traffic in real time.</p>
+
+        <div class="card">
+          <h2>Traffic Generator</h2>
+          <label>Packets / Batch
+            <input id="packets" type="range" min="200" max="3000" step="100" value="1200" />
+            <span id="packetsVal">1200</span>
+          </label>
+          <label>Attack Intensity
+            <input id="intensity" type="range" min="0" max="1" step="0.01" value="0.36" />
+            <span id="intensityVal">0.36</span>
+          </label>
+          <label>Detection Threshold
+            <input id="threshold" type="range" min="0.2" max="2.5" step="0.01" value="1.05" />
+            <span id="thresholdVal">1.05</span>
+          </label>
+          <div class="row">
+            <button id="run">Run Batch</button>
+            <button id="burst">Attack Burst</button>
+          </div>
+        </div>
+
+        <div class="card metrics">
+          <h2>Detection Metrics</h2>
+          <p>Precision: <strong id="precision">0%</strong></p>
+          <p>Recall: <strong id="recall">0%</strong></p>
+          <p>F1 Score: <strong id="f1">0</strong></p>
+          <p>Mean Risk: <strong id="risk">0</strong></p>
+        </div>
+      </section>
+
+      <section class="viz">
+        <article class="card">
+          <h2>Risk Stream</h2>
+          <canvas id="riskCanvas" width="1080" height="340"></canvas>
+        </article>
+        <article class="card">
+          <h2>Confusion Matrix</h2>
+          <canvas id="matrixCanvas" width="1080" height="220"></canvas>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
